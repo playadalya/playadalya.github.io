@@ -4,7 +4,7 @@
 <meta name="theme-color" content="#141826"><link rel="icon" type="image/png" href="simge-32.png"><link rel="apple-touch-icon" href="simge-180.png"><link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Adalya"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>html,body{margin:0;height:100%;background:#16355a}#hata{display:grid;place-content:center;height:100%;padding:24px;box-sizing:border-box;color:#fff;font:600 17px/1.5 system-ui,sans-serif;text-align:center}#hata[hidden]{display:none}#hata button{margin-top:16px;min-height:48px;padding:0 24px;border:0;background:#f2b63c;color:#2b1c05;font:inherit}</style></head>
-<body><div id="hata" hidden><div>Oyun yüklenemedi. İnternet bağlantınızı kontrol edin.<br><button onclick="location.reload()">Yeniden dene</button></div></div>
+<body><div id="hata" hidden><div><span>Oyun yüklenemedi. İnternet bağlantınızı kontrol edin.</span><br><button onclick="location.reload()">Yeniden dene</button></div></div>
 <script>
 // Oyunun en son yayınlanan sürümünü yükler, böylece yeni sürüm beklemeden görünür.
 // Ana yayına ulaşılamazsa bu depodaki kopya (oyun.html) açılır. Ana yayın kapatılırsa listeden ilk adres silinmelidir.
@@ -16,6 +16,17 @@
       document.open(); document.write(html); document.close(); return;
     } catch (e) { console.warn(adres, e); }
   }
-  document.getElementById('hata').hidden = false;
+  // Oyun açılamadı: hata, oyunda seçilen dilde yazılır. Dil seçilmediyse ve tarayıcı Türkçe bilmiyorsa onun diline, o da yoksa İngilizceye bakılır
+  const YAZI = {
+    en: ['The game could not be loaded. Check your internet connection.', 'Try again'],
+    de: ['Das Spiel konnte nicht geladen werden. Prüfe deine Internetverbindung.', 'Erneut versuchen'],
+    fr: ['Le jeu n’a pas pu se charger. Vérifiez votre connexion internet.', 'Réessayer'],
+    es: ['No se pudo cargar el juego. Revisa tu conexión a internet.', 'Reintentar'],
+    ru: ['Не удалось загрузить игру. Проверьте подключение к интернету.', 'Попробовать снова'],
+  }, l = (navigator.languages || []).map(d => d.slice(0, 2)), hata = document.getElementById('hata');
+  let dil; try { dil = JSON.parse(localStorage.getItem('ada.ayar'))?.dil; } catch {}
+  dil ||= l.includes('tr') ? 'tr' : l.find(d => YAZI[d]) || 'en';
+  if (YAZI[dil]) { document.documentElement.lang = dil; [hata.querySelector('span').textContent, hata.querySelector('button').textContent] = YAZI[dil]; }
+  hata.hidden = false;
 })();
 </script></body></html>
