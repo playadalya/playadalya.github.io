@@ -4,4 +4,4 @@ Arkadaşlarınla tarayıcıdan oynanan çok oyunculu ada ve ülke yönetimi stra
 
 Oyna: https://playadalya.github.io/
 
-Bu depo yalnızca oyunun yayınlanan sayfasını tutar; dosyaları elle değiştirmeyin. "Oyunu güncelle" iş akışı 10 dakikada bir yeni sürüm var mı diye bakar ve varsa buraya alır. Beklemeden güncellemek için Actions sekmesinden "Run workflow" ile çalıştırılabilir.
+Açılış sayfası (`index.html`) her girişte oyunun en son yayınlanan sürümünü yükler, bu yüzden yeni sürümler beklemeden görünür. `oyun.html` yedek kopyadır; "Oyunu güncelle" iş akışı onu ve simgeleri düzenli olarak yeniler. Yedek dosyaları elle değiştirmeyin.
