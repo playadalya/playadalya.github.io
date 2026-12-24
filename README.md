@@ -6,6 +6,8 @@ Oyna: https://playadalya.github.io/
 
 Açılış sayfası (`index.html`) her girişte oyunun en son yayınlanan sürümünü yükler, bu yüzden yeni sürümler beklemeden görünür. `oyun.html` yedek kopyadır; "Oyunu güncelle" iş akışı onu ve simgeleri düzenli olarak yeniler. Yedek dosyaları elle değiştirmeyin.
 
+`onizleme.png`, bağlantı bir sohbet uygulamasında paylaşılınca görünen resimdir. Oyunun kendi menü sahnesinden çekilir; ad, logo ya da sahne değişirse `node araclar/onizleme.mjs` ile yeniden üretin (Playwright gerekir).
+
 ## Oyunu kapatma ve açma
 
 - [Oyunu kapat](https://github.com/playadalya/playadalya.github.io/actions/workflows/oyunu-kapat.yml)
