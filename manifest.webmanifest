@@ -1,0 +1,31 @@
+{
+  "name": "Adalya",
+  "short_name": "Adalya",
+  "description": "Arkadaşlarınla tarayıcıdan oynanan çok oyunculu ada ve ülke yönetimi strateji oyunu.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16355a",
+  "theme_color": "#141826",
+  "icons": [
+    {
+      "src": "simge-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "simge-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
