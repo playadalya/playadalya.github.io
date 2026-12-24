@@ -1,0 +1,18 @@
+name: Oyunu kapat
+run-name: Oyunu kapat
+on: workflow_dispatch
+# id-token: sunucu, isteğin gerçekten bu iş akışından geldiğini GitHub'ın imzaladığı belgeden anlar; şifre saklanmaz.
+# Bu dosyanın adı değişirse oyunun sunucusundaki izin de değişmelidir.
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: anahtar
+jobs:
+  kapat:
+    name: Oyunu kapat
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./araclar/anahtar.sh true
