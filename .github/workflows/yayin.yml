@@ -1,0 +1,28 @@
+name: Yeni sürüm
+run-name: Oyunun yeni sürümü
+# Oyunun yeni sayfası bu depoya konunca GitHub onu yarım dakika kadar sonra yayınlar; o arada süren maçlar durur, sonra yeni sürümle devam eder.
+# Bu dosya ile araclar/guncelleme.sh oyunun kaynak deposundan gelir, burada değiştirilmez. Adı değişirse oyunun sunucusundaki izin de değişmelidir.
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: yayin
+  cancel-in-progress: true
+env:
+  SITE: https://playadalya.github.io/
+jobs:
+  mola:
+    name: Süren maçları durdur ve yeni sürümle aç
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./araclar/guncelleme.sh basla
+      - run: ./araclar/guncelleme.sh bekle
+      - if: always()
+        run: ./araclar/guncelleme.sh bitir
