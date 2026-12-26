@@ -4,7 +4,7 @@ Arkadaşlarınla tarayıcıdan oynanan çok oyunculu ada ve ülke yönetimi stra
 
 Oyna: https://playadalya.github.io/ (adres oyunun eski adı Adalya'dan kalma)
 
-Oyunun sayfası, sesleri ve dilleri bu depoya yayın iş akışı tarafından konur: `index.html`, `oyun.html`, `manifest.webmanifest`, simgeler, `dil/`, `muzik/`, `ses/`, `sehir/`. Bunları elle değiştirmeyin, bir sonraki yayında üzerine yazılır.
+Oyunun sayfası, sesleri ve dilleri bu depoya her yayında derlenmiş olarak konur: `index.html`, `oyun.html`, `manifest.webmanifest`, simgeler, `dil/`, `muzik/`, `ses/`, `sehir/`. Bunları elle değiştirmeyin, bir sonraki yayında üzerine yazılır.
 
 Tüm hakları saklıdır, ayrıntı `LICENSE` içinde.
 
